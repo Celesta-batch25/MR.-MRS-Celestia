@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "Priya Sharma", "college": "Delhi University", "category": "Miss", "image": "img1.jpg", "motto": "Grace with purpose.", "talent": "Contemporary Dance", "fact": "Plays the violin." },
+  { "id": 2, "name": "Aisha Khan", "college": "Mumbai University", "category": "Miss", "image": "img2.jpg", "motto": "Be bold, be kind.", "talent": "Singing", "fact": "Speaks three languages." },
+  { "id": 3, "name": "Ravi Kumar", "college": "Bangalore Institute", "category": "Mr", "image": "img3.jpg", "motto": "Carry yourself with confidence.", "talent": "Stand-up Comedy", "fact": "Loves hiking." },
+  { "id": 4, "name": "Aditi Singh", "college": "Chandigarh University", "category": "Miss", "image": "img4.jpg", "motto": "Elegance is an attitude.", "talent": "Classical Dance", "fact": "Collects vintage cameras." },
+  { "id": 5, "name": "Arjun Patel", "college": "Gujarat University", "category": "Mr", "image": "img5.jpg", "motto": "Walk tall and be humble.", "talent": "Magic Tricks", "fact": "Chess champion in college." },
+  { "id": 6, "name": "Neha Gupta", "college": "Pune University", "category": "Miss", "image": "img6.jpg", "motto": "Shine from within.", "talent": "Poetry Recital", "fact": "Has a rescue dog." },
+  { "id": 7, "name": "Vikram Singh", "college": "Hyderabad University", "category": "Mr", "image": "img7.jpg", "motto": "Confidence is contagious.", "talent": "Salsa", "fact": "Speaks four languages." },
+  { "id": 8, "name": "Zara Ahmed", "college": "Lucknow University", "category": "Miss", "image": "img8.jpg", "motto": "Create your own path.", "talent": "Instrumental Fusion", "fact": "Enjoys astrophotography." },
+  { "id": 9, "name": "Alex Rivera", "college": "School of Design", "category": "Mr", "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=600", "motto": "Style is a reflection of your attitude and your personality.", "talent": "Electric Guitar Solo", "fact": "I have a collection of over 50 vintage watches." },
+  { "id": 10, "name": "Sophia Chen", "college": "Department of Arts", "category": "Miss", "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=600", "motto": "Confidence is the best outfit. Rock it and own it.", "talent": "Classical Fusion Dance", "fact": "I can solve a Rubik's cube in under 40 seconds." }
+]

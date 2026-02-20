@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. & Miss Celestia '25 | The Finalists</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div id="page-loader" class="page-loader">
+        <div class="loader-content">
+            <div class="loader-circle"></div>
+            <p>Loading Celestia '25...</p>
+        </div>
+    </div>
+
+    <!-- Judge Login Panel -->
+    <div id="judge-panel" class="judge-panel hidden">
+        <div class="judge-panel-header">
+            <h3>Judge Access</h3>
+            <button class="panel-close" onclick="toggleJudgePanel()">✕</button>
+        </div>
+        <form class="judge-form" onsubmit="judgeLogin(); return false;">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="judge-username" placeholder="Enter your username" class="judge-input">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="judge-password" placeholder="Enter your password" class="judge-input">
+            </div>
+            <button type="submit" class="judge-btn-submit">Access Dashboard</button>
+            <button type="button" class="judge-btn-logout hidden" onclick="judgeLogout()">Logout</button>
+        </form>
+        <p id="judge-status" class="judge-status"></p>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <h1 class="logo-text">CELESTIA<span class="year">'25</span></h1>
+                <p class="tagline">The Search for Ultimate Icons</p>
+            </div>
+            <div class="judge-buttons">
+                <a href="judge-dashboard.html" class="judge-portal-btn" title="Dedicated Judge Portal">
+                    <span class="icon">📊</span>
+                    <span class="text">Judge Portal</span>
+                </a>
+                <button class="judge-toggle-btn" onclick="toggleJudgePanel()" title="Judge login">
+                    <span class="icon">🔐</span>
+                    <span class="text">Judge Panel</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- FILTER NAVIGATION -->
+    <nav class="filter-section">
+        <div class="filter-container">
+            <h3>Select Category</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterParticipants('all')">
+                    <span class="filter-icon">👥</span>
+                    <span>All Contestants</span>
+                </button>
+                <button class="filter-btn" onclick="filterParticipants('Mr')">
+                    <span class="filter-icon">👔</span>
+                    <span>Mr. Celestia</span>
+                </button>
+                <button class="filter-btn" onclick="filterParticipants('Miss')">
+                    <span class="filter-icon">👗</span>
+                    <span>Miss Celestia</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN GALLERY -->
+    <main class="gallery-section">
+        <div class="gallery-container">
+            <div class="gallery-grid" id="participant-grid"></div>
+        </div>
+    </main>
+
+    <!-- PARTICIPANT MODAL -->
+    <div id="modal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="modal-body" class="modal-body">
+                <!-- Content loaded dynamically -->
+            </div>
+            <div id="mark-section" class="mark-section hidden">
+                <div class="mark-divider"></div>
+                <div class="marking-panel">
+                    <h3>Rate This Contestant</h3>
+                    <div class="score-box">
+                        <input type="range" id="score-input" min="0" max="10" value="5" class="score-slider">
+                        <div class="score-display-box">
+                            <span id="score-display" class="score-display">5</span>
+                            <span class="score-max">/10</span>
+                        </div>
+                    </div>
+                    <button onclick="submitMark()" class="submit-mark-btn">Submit Your Vote</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JUDGE DASHBOARD -->
+    <div id="judge-dashboard" class="judge-dashboard">
+        <div class="dashboard-container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <h1>Judge Dashboard</h1>
+                    <p class="dashboard-subtitle">Real-time Scoring & Rankings</p>
+                </div>
+                <button class="back-to-gallery-btn" onclick="backToGallery()">
+                    <span>← Gallery</span>
+                </button>
+            </div>
+
+            <!-- Live Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-box">
+                    <span class="stat-icon">👥</span>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Contestants</span>
+                        <span class="stat-value" id="stat-total">0</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">✓</span>
+                    <div class="stat-info">
+                        <span class="stat-label">Your Votes</span>
+                        <span class="stat-value" id="stat-votes">0</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">⏳</span>
+                    <div class="stat-info">
+                        <span class="stat-label">Remaining</span>
+                        <span class="stat-value" id="stat-remaining">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Leaderboard -->
+                <div class="dashboard-card leaderboard-card">
+                    <div class="card-header">
+                        <h2>🏆 Live Rankings</h2>
+                        <span class="auto-refresh-badge">Live</span>
+                    </div>
+                    <div id="leaderboard-list" class="leaderboard-list">
+                        <p>Fetching rankings...</p>
+                    </div>
+                </div>
+
+                <!-- Quick Score -->
+                <div class="dashboard-card scoring-card">
+                    <div class="card-header">
+                        <h2>⭐ Quick Rate</h2>
+                    </div>
+                    <div id="quick-score-list" class="quick-score-list"></div>
+                </div>
+
+                <!-- Your Votes -->
+                <div class="dashboard-card votes-card">
+                    <div class="card-header">
+                        <h2>✅ Your Votes</h2>
+                    </div>
+                    <div id="judge-votes-list" class="judge-votes-list">
+                        <p class="empty-state">No votes yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

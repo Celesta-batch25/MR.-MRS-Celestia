@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judge Dashboard | Celestia '25</title>
+    <link rel="stylesheet" href="judge-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="login-page">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1>Celestia<span class="year">'25</span></h1>
+                    <p class="subtitle">Judge Portal</p>
+                </div>
+
+                <form class="login-form" onsubmit="handleLogin(); return false;">
+                    <div class="form-group">
+                        <label for="username">Judge Username</label>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                        <span class="input-icon">👤</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <span class="input-icon">🔐</span>
+                    </div>
+
+                    <button type="submit" class="login-btn">Access Judge Dashboard</button>
+
+                    <div id="login-error" class="login-error"></div>
+                </form>
+
+                <div class="login-footer">
+                    <p>🔒 Secure Login | Real-time Scoring | Live Analytics</p>
+                </div>
+            </div>
+
+            <div class="login-info">
+                <div class="info-card">
+                    <h3>📊 Live Scoring</h3>
+                    <p>Real-time leaderboard with instant updates across all judges</p>
+                </div>
+                <div class="info-card">
+                    <h3>📈 Analytics</h3>
+                    <p>Detailed statistics, trends, and judge performance metrics</p>
+                </div>
+                <div class="info-card">
+                    <h3>🎯 Efficient Rating</h3>
+                    <p>Quick access to all contestants with smart filtering</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div id="dashboard-page" class="dashboard-page hidden">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-top">
+                <div class="header-brand">
+                    <h1>Celestia<span class="year">'25</span></h1>
+                    <p>Judge Portal</p>
+                </div>
+                <div class="header-judge-info">
+                    <div class="judge-badge">
+                        <span class="badge-icon">👤</span>
+                        <div class="badge-details">
+                            <span class="badge-label">Logged in as</span>
+                            <span class="badge-name" id="judge-name">Judge</span>
+                        </div>
+                    </div>
+                    <button class="logout-btn" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+
+            <div class="header-stats">
+                <div class="stat-card">
+                    <span class="stat-icon">👥</span>
+                    <div class="stat-data">
+                        <span class="stat-label">Total Contestants</span>
+                        <span class="stat-value" id="header-total">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">✓</span>
+                    <div class="stat-data">
+                        <span class="stat-label">Votes Submitted</span>
+                        <span class="stat-value" id="header-votes">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⏳</span>
+                    <div class="stat-data">
+                        <span class="stat-label">Remaining</span>
+                        <span class="stat-value" id="header-remaining">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⚡</span>
+                    <div class="stat-data">
+                        <span class="stat-label">Progress</span>
+                        <span class="stat-value" id="header-progress">0%</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Navigation Tabs -->
+            <nav class="dashboard-nav">
+                <button class="nav-tab active" data-tab="leaderboard" onclick="switchTab('leaderboard')">
+                    <span class="tab-icon">🏆</span>
+                    <span class="tab-text">Leaderboard</span>
+                </button>
+                <button class="nav-tab" data-tab="scoring" onclick="switchTab('scoring')">
+                    <span class="tab-icon">⭐</span>
+                    <span class="tab-text">Quick Rating</span>
+                </button>
+                <button class="nav-tab" data-tab="analytics" onclick="switchTab('analytics')">
+                    <span class="tab-icon">📊</span>
+                    <span class="tab-text">Analytics</span>
+                </button>
+                <button class="nav-tab" data-tab="myvotes" onclick="switchTab('myvotes')">
+                    <span class="tab-icon">✅</span>
+                    <span class="tab-text">My Votes</span>
+                </button>
+            </nav>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Leaderboard Tab -->
+                <div id="leaderboard-tab" class="tab-panel active">
+                    <div class="panel-header">
+                        <h2>🏆 Live Leaderboard</h2>
+                        <span class="live-badge">LIVE</span>
+                    </div>
+                    <div id="leaderboard-container" class="leaderboard-container">
+                        <div class="loading">Fetching rankings...</div>
+                    </div>
+                </div>
+
+                <!-- Scoring Tab -->
+                <div id="scoring-tab" class="tab-panel">
+                    <div class="panel-header">
+                        <h2>⭐ Quick Rating Interface</h2>
+                        <div class="filter-controls">
+                            <select class="filter-select" id="category-filter" onchange="filterContestants()">
+                                <option value="all">All Categories</option>
+                                <option value="Mr">Mr. Celestia</option>
+                                <option value="Miss">Miss Celestia</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="scoring-container" class="scoring-container">
+                        <div class="loading">Loading contestants...</div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="analytics-tab" class="tab-panel">
+                    <div class="panel-header">
+                        <h2>📊 Advanced Analytics</h2>
+                    </div>
+                    
+                    <div class="analytics-grid">
+                        <!-- Score Distribution -->
+                        <div class="analytics-card">
+                            <h3>Score Distribution</h3>
+                            <div id="distribution-chart" class="chart-placeholder">
+                                <div class="dist-bars">
+                                    <div class="dist-bar" style="height: 20%;" title="0-2: 0"></div>
+                                    <div class="dist-bar" style="height: 30%;" title="2-4: 0"></div>
+                                    <div class="dist-bar" style="height: 50%;" title="4-6: 0"></div>
+                                    <div class="dist-bar" style="height: 70%;" title="6-8: 0"></div>
+                                    <div class="dist-bar" style="height: 40%;" title="8-10: 0"></div>
+                                </div>
+                                <div class="dist-labels">
+                                    <span>0-2</span>
+                                    <span>2-4</span>
+                                    <span>4-6</span>
+                                    <span>6-8</span>
+                                    <span>8-10</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Judge Stats -->
+                        <div class="analytics-card">
+                            <h3>Your Scoring Stats</h3>
+                            <div class="stats-list">
+                                <div class="stat-row">
+                                    <span>Average Score Given</span>
+                                    <span class="stat-val" id="avg-score">0.0</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Highest Score</span>
+                                    <span class="stat-val" id="max-score">0</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Lowest Score</span>
+                                    <span class="stat-val" id="min-score">0</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Total Votes Cast</span>
+                                    <span class="stat-val" id="total-votes">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Breakdown -->
+                        <div class="analytics-card">
+                            <h3>Category Breakdown</h3>
+                            <div class="category-stats">
+                                <div class="category-item">
+                                    <span class="cat-label">Mr. Celestia</span>
+                                    <div class="cat-bar">
+                                        <div class="cat-fill" id="mr-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span class="cat-count" id="mr-count">0</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="cat-label">Miss Celestia</span>
+                                    <div class="cat-bar">
+                                        <div class="cat-fill" id="miss-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span class="cat-count" id="miss-count">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Judge Comparison -->
+                        <div class="analytics-card">
+                            <h3>Comparison Metrics</h3>
+                            <div class="comparison-list">
+                                <div class="comp-row">
+                                    <span>Your Avg vs Global</span>
+                                    <span class="comp-val" id="avg-compare">N/A</span>
+                                </div>
+                                <div class="comp-row">
+                                    <span>Votes Completed</span>
+                                    <span class="comp-val" id="completion">0%</span>
+                                </div>
+                                <div class="comp-row">
+                                    <span>Voting Speed</span>
+                                    <span class="comp-val" id="speed">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Votes Tab -->
+                <div id="myvotes-tab" class="tab-panel">
+                    <div class="panel-header">
+                        <h2>✅ Your Vote History</h2>
+                        <button class="export-btn" onclick="exportVotes()">📥 Export CSV</button>
+                    </div>
+                    <div id="myvotes-container" class="myvotes-container">
+                        <div class="loading">No votes yet</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Celestia '25 Judge Portal | Real-time Updates Every 3 Seconds</p>
+        </footer>
+    </div>
+
+    <!-- Rating Modal -->
+    <div id="rating-modal" class="modal hidden" onclick="closeRatingModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeRatingModal()">✕</button>
+            
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-img" src="" alt="Contestant">
+                </div>
+                
+                <div class="modal-details">
+                    <h2 id="modal-name"></h2>
+                    <p id="modal-college"></p>
+                    
+                    <div class="modal-info">
+                        <p><strong>Motto:</strong> <em id="modal-motto"></em></p>
+                        <p><strong>Talent:</strong> <span id="modal-talent"></span></p>
+                        <p><strong>Fun Fact:</strong> <span id="modal-fact"></span></p>
+                    </div>
+
+                    <div class="modal-current-score">
+                        <p>Current Average: <span id="modal-avg">N/A</span>/10</p>
+                    </div>
+
+                    <div class="rating-section">
+                        <h3>Your Score</h3>
+                        <div class="score-selector">
+                            <input type="range" id="modal-slider" min="0" max="10" value="5" class="score-slider">
+                            <div class="score-display-modal">
+                                <span id="modal-score-display">5</span>
+                                <span class="score-suffix">/10</span>
+                            </div>
+                        </div>
+                        <button class="submit-score-btn" onclick="submitScore()">Submit Score</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/underscore@latest/underscore-min.js"></script>
+    <script src="judge-script.js"></script>
+</body>
+</html>
